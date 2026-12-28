@@ -6,7 +6,7 @@
 //! # bill8-wire-contracts - the Bill8 wire conventions
 //!
 //! The cross-service wire contract every Bill8 API publishes and
-//! every external integrator programs against (WS-4). One crate so the
+//! every external integrator programs against. One crate so the
 //! eight service specs cannot drift apart: the uniform error envelope,
 //! the cursor-pagination shape, and the shared header conventions.
 //!
@@ -89,7 +89,7 @@ pub struct ApiError {
 }
 
 /// The uniform error envelope - the exact body shape of every non-2xx
-/// response (WS-4 wire convention).
+/// response (wire convention).
 #[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
 pub struct ErrorEnvelope {
     /// The single `error` object.
@@ -189,14 +189,14 @@ pub struct HealthBuild {
 mod tests {
     use super::*;
 
-    /// WS-4: money is always a decimal string, never a float.
+    /// money is always a decimal string, never a float.
     #[test]
     fn money_is_string_everywhere() {
         let amount = serde_json::json!({ "amount": "12.34" });
         assert_eq!(amount["amount"].as_str(), Some("12.34"));
     }
 
-    /// WS-4: the error envelope shape is uniform.
+    /// the error envelope shape is uniform.
     #[test]
     fn error_envelope_shape() {
         let e = ErrorEnvelope::invalid_request("amount must be positive");
@@ -206,14 +206,14 @@ mod tests {
         assert_eq!(json["error"]["code"], "invalid_request");
     }
 
-    /// WS-4: the forbidden envelope carries the stable code.
+    /// the forbidden envelope carries the stable code.
     #[test]
     fn forbidden_code_is_stable() {
         let e = ErrorEnvelope::forbidden("missing scope");
         assert_eq!(e.error.code, "forbidden");
     }
 
-    /// WS-4: cursor pagination - data + next_cursor + has_more.
+    /// cursor pagination - data + next_cursor + has_more.
     #[test]
     fn cursor_page_shape() {
         let page: ListPage<u32> = ListPage {
@@ -227,7 +227,7 @@ mod tests {
         assert_eq!(json["next_cursor"], "3");
     }
 
-    /// WS-4: the error-code set is the complete stable set.
+    /// the error-code set is the complete stable set.
     #[test]
     fn error_codes_are_stable() {
         assert_eq!(ErrorCode::Forbidden.as_str(), "forbidden");

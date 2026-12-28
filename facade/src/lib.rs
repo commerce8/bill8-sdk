@@ -98,7 +98,7 @@ pub mod reporting {
 }
 
 /// The cross-service wire conventions - the uniform error envelope,
-/// cursor pagination shape, and shared header conventions (WS-4).
+/// cursor pagination shape, and shared header conventions.
 /// Import as `bill8::wire::{…}`.
 pub mod wire {
     pub use bill8_wire_contracts as contracts;

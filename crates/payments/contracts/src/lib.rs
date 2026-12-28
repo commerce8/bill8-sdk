@@ -120,7 +120,7 @@ pub struct CreatePaymentIntentRequest {
 }
 
 /// A setup intent - saving a payment method for later use without a
-/// charge (PAY-5). The lifecycle mirrors the payment intent's
+/// charge. The lifecycle mirrors the payment intent's
 /// confirmation phase minus the money movement.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct SetupIntent {
